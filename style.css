@@ -1,0 +1,189 @@
+:root {
+    /* Couleurs de la maquette Hackathon */
+    --bg-dark: #0b0e14;        
+    --card-dark: #161b22;      
+    --primary-blue: #2563eb;   
+    --primary-purple: #8b5cf6; 
+    --primary-green: #10b981;  
+    --text-main: #ffffff;
+    --text-muted: #94a3b8;
+    --danger: #ef4444;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* --- ÉCRAN D'ACCUEIL --- */
+.hero-header {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero-header h1 {
+    font-size: 3.5rem;
+    margin: 10px 0;
+    letter-spacing: -1px;
+}
+
+.actor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.actor-card {
+    background: white;
+    color: #333;
+    padding: 40px 20px;
+    border-radius: 4px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    border-top: 5px solid #ccc;
+}
+
+.actor-card:hover { transform: translateY(-10px); }
+.actor-card.blue { border-top-color: var(--primary-blue); }
+.actor-card.purple { border-top-color: var(--primary-purple); }
+.actor-card.green { border-top-color: var(--primary-green); }
+
+.actor-card h3 { margin: 15px 0 5px 0; color: #111; }
+.actor-card p { color: #666; font-size: 0.9rem; }
+
+/* --- STRUCTURE DES PORTAILS --- */
+.portal-section {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar corrective */
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: var(--card-dark);
+    padding: 30px 20px;
+    border-right: 1px solid #30363d;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 { color: white; margin-bottom: 40px; }
+.sidebar ul { list-style: none; padding: 0; }
+.sidebar li {
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: 0.2s;
+}
+.sidebar li:hover { background: #21262d; color: white; }
+
+/* --- CONTENU ET FORMULAIRES --- */
+.content { 
+    flex: 1; 
+    padding: 40px; 
+    overflow-y: auto; 
+    background: #f8fafc; 
+    color: #333; 
+}
+
+.card {
+    background: white;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+    max-width: 800px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Harmonisation Inputs et Selects */
+input, select {
+    padding: 12px;
+    border: 2px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box; /* Évite que l'élément dépasse de sa colonne */
+    background-color: white;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary-blue);
+}
+
+/* --- PORTAIL RECRUTEUR (Correction image_3e90c0.png) --- */
+#portal-recruteur {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-dark); /* Fond sombre uniforme */
+    text-align: center;
+}
+
+.verify-box {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* --- BOUTONS --- */
+button {
+    cursor: pointer;
+    font-weight: bold;
+    transition: opacity 0.3s;
+}
+
+button:hover { opacity: 0.9; }
+
+.btn-main-blue {
+    background: var(--primary-blue);
+    color: white;
+    grid-column: span 2;
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+}
+
+.btn-main-green {
+    background: var(--primary-green);
+    color: white;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+}
+
+.btn-back {
+    background: #334155;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+/* Résultats de vérification */
+.result-card {
+    text-align: left;
+    border-left: 5px solid var(--primary-blue);
+}

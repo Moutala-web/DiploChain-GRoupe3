@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiploChain - Phase 1 MVP</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Bibliothèques pour le Hash et le QR Code -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+    <!-- ÉCRAN D'ACCUEIL (CHOIX ACTEUR) -->
+    <div id="hero-selection" class="container">
+        <header class="hero-header">
+            <p>MIABE HACKATHON 2026 - Projet BF-01</p>
+            <h1>DiploChain</h1>
+            <p>Maquettes des 3 interfaces — Phase 1</p>
+        </header>
+
+        <div class="actor-grid">
+            <div class="actor-card blue" onclick="showPortal('etablissement')">
+                <div class="icon">🏫</div>
+                <h3>Établissement</h3>
+                <p>Émet les diplômes</p>
+            </div>
+            <div class="actor-card purple" onclick="showPortal('diplome')">
+                <div class="icon">🎓</div>
+                <h3>Diplômé</h3>
+                <p>Accède & partage</p>
+            </div>
+            <div class="actor-card green" onclick="showPortal('recruteur')">
+                <div class="icon">🔍</div>
+                <h3>Recruteur</h3>
+                <p>Vérifie en 3 sec</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PORTAIL 1 : ÉTABLISSEMENT -->
+    <section id="portal-etablissement" class="portal-section" style="display:none;">
+        <nav class="sidebar">
+            <h2>DiploChain</h2>
+            <ul>
+                <li onclick="showSubPage('dashboard')">Tableau de bord</li>
+                <li onclick="showSubPage('emettre')">Émettre un diplôme</li>
+            </ul>
+            <button class="btn-back" onclick="goHome()" style="margin-top: 20px; cursor: pointer;">🏠 Accueil</button>
+        </nav>
+
+        <main class="content">
+            <!-- SECTION DYNAMIQUE : TABLEAU DE BORD -->
+            <div id="sub-dashboard" style="display:none;">
+                <h2 style="color: #1e293b;">Tableau de bord - UTS</h2>
+                <div class="card" style="background: white; margin-bottom: 20px;">
+                    <h3>Statistiques globales</h3>
+                    <p>Total diplômes certifiés : <strong id="count-certif" style="color: var(--primary-blue);">0</strong></p>
+                </div>
+                <div class="card" style="background: white;">
+                    <h3>Activités récentes</h3>
+                    <ul id="activity-list" style="list-style: none; padding: 0; color: #475569;">
+                        <!-- Injecté par JavaScript -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SECTION DYNAMIQUE : ÉMETTRE -->
+            <div id="sub-emettre">
+                <h2 style="color: #1e293b;">Émettre un nouveau diplôme</h2>
+                <div class="form-grid card">
+                    <input type="text" id="nom" placeholder="Nom complet de l'étudiant *">
+                    <input type="text" id="matricule" placeholder="Numéro matricule *">
+                    
+                    <!-- Sélection du Diplôme (Plus pro que le texte libre) -->
+                    <select id="diplome_type">
+                        <option value="" disabled selected>Type de diplôme *</option>
+                        <option value="LICENCE">Licence</option>
+                        <option value="MASTER">Master</option>
+                        <option value="DOCTORAT">Doctorat</option>
+                    </select>
+
+                    <input type="text" id="filiere" placeholder="Filière (ex: Télécommunications) *">
+
+                    <!-- Sélection de la Mention -->
+                    <select id="mention">
+                        <option value="" disabled selected>Mention obtenue *</option>
+                        <option value="PASSABLE">Passable</option>
+                        <option value="ASSEZ-BIEN">Assez Bien</option>
+                        <option value="BIEN">Bien</option>
+                        <option value="TRES-BIEN">Très Bien</option>
+                        <option value="EXCELLENT">Excellent</option>
+                    </select>
+
+                    <input type="text" id="annee" placeholder="Année académique (ex: 2025-2026) *">
+                    <input type="date" id="date_soutenance">
+
+                    <button class="btn-main-blue" onclick="certifierDiplome()">Enregistrer sur la blockchain</button>
+                </div>
+                <div id="certif-result" style="display:none; margin-top: 20px;" class="card result-card"></div>
+            </div>
+        </main>
+    </section>
+
+    <!-- PORTAIL 3 : VÉRIFICATION (RECRUTEUR) -->
+    <!-- PORTAIL 3 : VÉRIFICATION (RECRUTEUR) -->
+<section id="portal-recruteur" class="portal-section" style="display:none; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; background: #0f172a;">
+    <div class="verify-container">
+        <div class="verify-header">
+            <h1 style="color: white; margin-bottom: 10px;">Portail de Vérification</h1>
+            <p style="color: #94a3b8;">Vérifiez l'authenticité d'un diplôme en quelques secondes</p>
+        </div>
+
+        <div class="verify-card card">
+            <input type="text" id="verifyInput" placeholder="Collez le Hash SHA-256 ici...">
+            <button class="btn-main-green" onclick="verifierDiplome()">Vérifier maintenant</button>
+            
+            <div id="status-display" style="display:none; margin-top: 20px;"></div>
+        </div>
+
+        <button class="btn-outline" onclick="goHome()" style="margin-top: 20px;">🏠 Retour à l'accueil</button>
+    </div>
+</section>
+<!-- PORTAIL 2 : DIPLÔMÉ -->
+<section id="portal-diplome" class="portal-section" style="display:none; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; background: #0f172a;">
+    <div class="verify-container">
+        <div class="verify-header">
+            <h1 style="color: white; margin-bottom: 10px;">Espace Diplômé</h1>
+            <p style="color: #94a3b8;">Récupérez votre certificat certifié</p>
+        </div>
+
+        <div class="verify-card card">
+            <input type="text" id="matriculeInput" placeholder="Entrez votre numéro matricule (ex: UTS-2026-001)">
+            <button class="btn-main-purple" onclick="genererCertificat()" style="background: var(--primary-purple); color: white; border: none; padding: 15px; border-radius: 6px; cursor: pointer; font-weight: bold;">
+                Afficher mon diplôme
+            </button>
+            
+            <!-- Zone d'affichage du diplôme -->
+            <div id="diplome-display" style="display:none; margin-top: 20px; border: 2px solid #8b5cf6; padding: 20px; border-radius: 8px; background: #fdfaff;">
+                <!-- Rempli par JS -->
+            </div>
+        </div>
+
+        <button class="btn-outline" onclick="goHome()" style="margin-top: 20px;">🏠 Retour à l'accueil</button>
+    </div>
+</section>
+
+    <script src="app.js"></script>
+</body>
+</html>
